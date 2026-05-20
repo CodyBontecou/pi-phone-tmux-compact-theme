@@ -50,17 +50,53 @@ Or inside pi:
 /phone-mode tmux-stealth
 ```
 
-To hide the tmux bar entirely:
+### Hiding the tmux green bar
+
+The green bar is tmux's `status` line, not part of the Pi theme. You can hide it a few ways.
+
+Inside pi, with this package's phone-mode extension installed:
 
 ```text
 /phone-mode tmux-off
 ```
 
-To restore tmux after changing it:
+Restore it from pi:
 
 ```text
 /phone-mode tmux-on
 ```
+
+For the current tmux session, without using pi:
+
+```bash
+tmux set-option status off
+```
+
+Restore it:
+
+```bash
+tmux set-option status on
+```
+
+Launch pi with phone mode hiding tmux automatically:
+
+```bash
+PI_PHONE_MODE_TMUX=off pi
+```
+
+Make it permanent for all tmux sessions by adding this to `~/.tmux.conf`:
+
+```tmux
+set -g status off
+```
+
+Then reload tmux config:
+
+```bash
+tmux source-file ~/.tmux.conf
+```
+
+If you use a mobile terminal workflow that depends on the tmux status line for gestures or session UI, try `PI_PHONE_MODE_TMUX=stealth pi` instead of fully hiding it.
 
 ## Install: theme only
 
