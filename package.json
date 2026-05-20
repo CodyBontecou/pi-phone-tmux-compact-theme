@@ -1,11 +1,12 @@
 {
   "name": "pi-phone-tmux-compact-theme",
-  "version": "0.1.0",
-  "description": "A minimal pi coding agent theme tuned for phones inside tmux.",
+  "version": "0.2.0",
+  "description": "A minimal pi coding agent theme and phone-mode extension tuned for phones inside tmux.",
   "license": "MIT",
   "private": false,
   "keywords": [
     "pi",
+    "pi-package",
     "pi-coding-agent",
     "theme",
     "tmux",
@@ -14,10 +15,18 @@
   "pi": {
     "themes": [
       "themes"
+    ],
+    "extensions": [
+      "extensions"
     ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
   },
   "files": [
     "themes",
+    "extensions",
     "README.md",
     "LICENSE"
   ]

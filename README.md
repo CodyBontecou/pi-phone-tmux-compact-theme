@@ -2,7 +2,12 @@
 
 A minimal dark theme for the [pi coding agent](https://github.com/earendil-works/pi), tuned for using pi on a phone inside tmux.
 
-The theme keeps borders and tool chrome intentionally quiet, leans on terminal default text where possible, and uses a small high-contrast accent palette so narrow mobile panes stay readable.
+This repo can be used two ways:
+
+1. **Theme only** — just install the JSON color theme.
+2. **Full phone mode package** — install the theme plus a compact Pi extension that auto-enables on narrow tmux panes.
+
+The phone-mode extension intentionally leaves tmux's own status bar alone by default, so a normal tmux setup keeps its bottom bar instead of having it dimmed or hidden.
 
 ## Design goals
 
@@ -10,8 +15,54 @@ The theme keeps borders and tool chrome intentionally quiet, leans on terminal d
 - **Compact:** message backgrounds and borders are muted so content gets the focus.
 - **Dark terminal friendly:** very dark surfaces with soft cyan accents.
 - **Readable tool output:** subdued output colors with clear success/error/warning states.
+- **Tmux-friendly:** Pi gets compact; tmux remains controlled by your tmux config.
 
-## Install
+## Install: full phone mode package
+
+```bash
+pi install https://github.com/CodyBontecou/pi-phone-tmux-compact-theme
+```
+
+This installs:
+
+- [`themes/phone-tmux-compact.json`](themes/phone-tmux-compact.json)
+- [`extensions/phone-mode.ts`](extensions/phone-mode.ts)
+
+When pi starts inside tmux with a terminal width of 100 columns or less, phone mode auto-enables and applies the `phone-tmux-compact` theme.
+
+### Tmux status behavior
+
+By default, phone mode keeps tmux unchanged — equivalent to:
+
+```bash
+PI_PHONE_MODE_TMUX=none pi
+```
+
+If you want the old ultra-minimal behavior where the tmux bar is visually dimmed, run:
+
+```bash
+PI_PHONE_MODE_TMUX=stealth pi
+```
+
+Or inside pi:
+
+```text
+/phone-mode tmux-stealth
+```
+
+To hide the tmux bar entirely:
+
+```text
+/phone-mode tmux-off
+```
+
+To restore tmux after changing it:
+
+```text
+/phone-mode tmux-on
+```
+
+## Install: theme only
 
 ```bash
 mkdir -p ~/.pi/agent/themes
@@ -35,10 +86,6 @@ Alternatively, add it manually to `~/.pi/agent/settings.json`:
 
 Replace `/Users/YOU` with your home directory path.
 
-## Files
-
-- [`themes/phone-tmux-compact.json`](themes/phone-tmux-compact.json) — the pi theme file.
-
 ## Palette
 
 | Token | Color |
@@ -55,7 +102,9 @@ Replace `/Users/YOU` with your home directory path.
 
 ## Notes
 
-Pi discovers custom themes from `~/.pi/agent/themes/*.json` and project-local `.pi/themes/*.json` directories. The theme name inside the JSON is `phone-tmux-compact`.
+Pi themes are only color JSON; they cannot run tmux commands. Tmux behavior is handled by the optional `phone-mode` extension included in this package.
+
+Pi discovers custom themes from `~/.pi/agent/themes/*.json`, project-local `.pi/themes/*.json`, and installed pi packages. The theme name inside the JSON is `phone-tmux-compact`.
 
 ## License
 
